@@ -14,7 +14,6 @@ pub use anyhow::{anyhow, Result};
 use console::{style, Style};
 use dialoguer::theme::ColorfulTheme;
 pub use indicatif::{ProgressBar, ProgressStyle};
-use mpl_token_metadata::ID as TOKEN_METADATA_PROGRAM_ID;
 use solana_account_decoder::UiAccountEncoding;
 use solana_client::{
     rpc_client::RpcClient,
@@ -23,7 +22,9 @@ use solana_client::{
 };
 use spl_token::state::{Account as SplAccount, Mint};
 
-use crate::{common::*, config::data::Cluster};
+use crate::{
+    common::*, config::data::Cluster, program_ids::TOKEN_METADATA_ID as TOKEN_METADATA_PROGRAM_ID,
+};
 
 /// Hash for devnet cluster
 pub const DEVNET_HASH: &str = "EtWTRABZaYq6iMfeYKouRu166VU2xqa1wcaWoxPkrZBG";

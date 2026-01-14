@@ -1,0 +1,21 @@
+{
+  "tokenStandard": "nft",
+  "number": 3,
+  "symbol": "TEST",
+  "sellerFeeBasisPoints": 500,
+  "isMutable": true,
+  "isSequential": false,
+  "creators": [
+    {
+      "address": "EDBb5BAZEFF1EUkfqNJ3F9zVBAputfGpXz6RGuviW2Uj",
+      "share": 100
+    }
+  ],
+  "uploadMethod": "bundlr",
+  "ruleSet": null,
+  "hiddenSettings": {
+    "name": "Test NFT",
+    "uri": "https://example.com/reveal.json",
+    "hash": "0000000000000000000000000000000000000000000000000000000000000000"
+  }
+}

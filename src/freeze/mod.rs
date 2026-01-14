@@ -48,7 +48,7 @@ pub fn find_freeze_pda(
         candy_machine_id.as_ref(),
     ];
 
-    Pubkey::find_program_address(freeze_seeds, &mpl_candy_guard::ID)
+    Pubkey::find_program_address(freeze_seeds, &crate::program_ids::CANDY_GUARD_ID)
 }
 
 pub fn get_destination<C: Deref<Target = impl Signer> + Clone>(

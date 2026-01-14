@@ -1,0 +1,42 @@
+{
+  "program": {
+    "candyMachine": "",
+    "candyGuard": "",
+    "candyMachineCreator": "",
+    "collectionMint": "3hoxkGFptzAfr7jRZpeoTjQRvbNCfaGGK2q6MoGVRwCv"
+  },
+  "items": {
+    "-1": {
+      "name": "Test Collection",
+      "image_hash": "0000000000000000000000000000000000000000000000000000000000000000",
+      "image_link": "https://example.com/collection.png",
+      "metadata_hash": "0000000000000000000000000000000000000000000000000000000000000000",
+      "metadata_link": "https://example.com/collection.json",
+      "onChain": true
+    },
+    "0": {
+      "name": "Test NFT #0",
+      "image_hash": "0000000000000000000000000000000000000000000000000000000000000000",
+      "image_link": "https://example.com/0.png",
+      "metadata_hash": "0000000000000000000000000000000000000000000000000000000000000000",
+      "metadata_link": "https://example.com/0.json",
+      "onChain": false
+    },
+    "1": {
+      "name": "Test NFT #1",
+      "image_hash": "0000000000000000000000000000000000000000000000000000000000000000",
+      "image_link": "https://example.com/1.png",
+      "metadata_hash": "0000000000000000000000000000000000000000000000000000000000000000",
+      "metadata_link": "https://example.com/1.json",
+      "onChain": false
+    },
+    "2": {
+      "name": "Test NFT #2",
+      "image_hash": "0000000000000000000000000000000000000000000000000000000000000000",
+      "image_link": "https://example.com/2.png",
+      "metadata_hash": "0000000000000000000000000000000000000000000000000000000000000000",
+      "metadata_link": "https://example.com/2.json",
+      "onChain": false
+    }
+  }
+}

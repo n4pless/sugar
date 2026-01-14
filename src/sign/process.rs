@@ -14,7 +14,7 @@ pub use anchor_client::{
 };
 use anyhow::Error;
 use console::style;
-use mpl_token_metadata::{instruction::sign_metadata, ID as METAPLEX_PROGRAM_ID};
+use mpl_token_metadata::instruction::sign_metadata;
 use retry::{delay::Exponential, retry};
 use solana_client::rpc_client::RpcClient;
 use tokio::sync::Semaphore;
@@ -25,6 +25,7 @@ use crate::{
     common::*,
     config::{Cluster, SugarConfig},
     pdas::{find_candy_machine_creator_pda, find_metadata_pda},
+    program_ids::TOKEN_METADATA_ID as METAPLEX_PROGRAM_ID,
     setup::{get_rpc_url, setup_client, sugar_setup},
     utils::*,
 };

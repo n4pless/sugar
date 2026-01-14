@@ -4,10 +4,6 @@ use anchor_client::solana_sdk::{compute_budget::ComputeBudgetInstruction, pubkey
 use anyhow::Result;
 use console::style;
 use mpl_candy_machine_core::{accounts::SetTokenStandard, AccountVersion};
-use mpl_token_metadata::{
-    instruction::MetadataDelegateRole,
-    pda::{find_collection_authority_account, find_metadata_delegate_record_account},
-};
 
 use crate::{
     cache::load_cache,
@@ -15,6 +11,9 @@ use crate::{
     common::*,
     config::TokenStandard,
     pdas::{find_candy_machine_creator_pda, find_metadata_pda, get_metadata_pda},
+    program_ids::{
+        find_collection_authority_account, find_metadata_delegate_record_account, TOKEN_METADATA_ID,
+    },
     utils::*,
 };
 
@@ -101,7 +100,7 @@ pub fn process_set_token_stardard(args: SetTokenStandardArgs) -> Result<()> {
 
     let collection_delegate_record = find_metadata_delegate_record_account(
         &collection_mint,
-        MetadataDelegateRole::Collection,
+        "collection_delegate",
         &collection_update_authority,
         &authority_pda,
     )
@@ -141,7 +140,7 @@ pub fn process_set_token_stardard(args: SetTokenStandardArgs) -> Result<()> {
             },
             system_program: system_program::ID,
             sysvar_instructions: sysvar::instructions::ID,
-            token_metadata_program: mpl_token_metadata::ID,
+            token_metadata_program: TOKEN_METADATA_ID,
             authorization_rules_program: None,
             authorization_rules: None,
         })

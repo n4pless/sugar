@@ -10,8 +10,6 @@ use mpl_candy_machine_core::{
 };
 use mpl_token_metadata::{
     error::MetadataError,
-    instruction::MetadataDelegateRole,
-    pda::{find_collection_authority_account, find_metadata_delegate_record_account},
     state::{MasterEditionV2, Metadata},
 };
 
@@ -22,6 +20,9 @@ use crate::{
     config::get_config_data,
     hash::hash_and_update,
     pdas::*,
+    program_ids::{
+        find_collection_authority_account, find_metadata_delegate_record_account, TOKEN_METADATA_ID,
+    },
     update::{process_update, UpdateArgs},
     utils::{assert_correct_authority, spinner_with_style},
 };
@@ -178,7 +179,7 @@ pub fn set_collection<C: Deref<Target = impl Signer> + Clone>(
 
     let new_collection_delegate_record = find_metadata_delegate_record_account(
         new_collection_mint_pubkey,
-        MetadataDelegateRole::Collection,
+        "collection_delegate",
         &new_collection_metadata.update_authority,
         &authority_pda,
     )
@@ -210,7 +211,7 @@ pub fn set_collection<C: Deref<Target = impl Signer> + Clone>(
     } else {
         find_metadata_delegate_record_account(
             &collection_mint,
-            MetadataDelegateRole::Collection,
+            "collection_delegate",
             &collection_metadata.update_authority,
             &authority_pda,
         )
@@ -239,7 +240,7 @@ pub fn set_collection<C: Deref<Target = impl Signer> + Clone>(
             new_collection_master_edition: *new_collection_edition_pubkey,
             new_collection_delegate_record,
             new_collection_update_authority: new_collection_metadata.update_authority,
-            token_metadata_program: mpl_token_metadata::ID,
+            token_metadata_program: TOKEN_METADATA_ID,
             system_program: system_program::id(),
             sysvar_instructions: sysvar::instructions::ID,
             authorization_rules_program: None,

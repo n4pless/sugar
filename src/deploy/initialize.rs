@@ -11,12 +11,9 @@ use mpl_candy_machine_core::{
     accounts as nft_accounts, instruction as nft_instruction, CandyMachineData, ConfigLineSettings,
     Creator as CandyCreator,
 };
+use mpl_token_metadata::state::TokenStandard;
 pub use mpl_token_metadata::state::{
     MAX_CREATOR_LIMIT, MAX_NAME_LENGTH, MAX_SYMBOL_LENGTH, MAX_URI_LENGTH,
-};
-use mpl_token_metadata::{
-    instruction::MetadataDelegateRole, pda::find_metadata_delegate_record_account,
-    state::TokenStandard,
 };
 use solana_program::native_token::LAMPORTS_PER_SOL;
 
@@ -25,6 +22,7 @@ use crate::{
     config::data::*,
     deploy::errors::*,
     pdas::{find_candy_machine_creator_pda, find_master_edition_pda, find_metadata_pda},
+    program_ids::TOKEN_METADATA_ID,
     setup::SugarClient,
 };
 
@@ -170,9 +168,9 @@ pub fn initialize_candy_machine<C: Deref<Target = impl Signer> + Clone>(
 
     let collection_metadata = find_metadata_pda(&collection_mint);
     let collection_master_edition = find_master_edition_pda(&collection_mint);
-    let (collection_delegate_record, _) = find_metadata_delegate_record_account(
+    let (collection_delegate_record, _) = crate::program_ids::find_metadata_delegate_record_account(
         &collection_mint,
-        MetadataDelegateRole::Collection,
+        "collection_delegate",
         &collection_update_authority,
         &authority_pda,
     );
@@ -201,7 +199,7 @@ pub fn initialize_candy_machine<C: Deref<Target = impl Signer> + Clone>(
             collection_update_authority,
             collection_delegate_record,
             rule_set: config_data.rule_set,
-            token_metadata_program: mpl_token_metadata::ID,
+            token_metadata_program: TOKEN_METADATA_ID,
             system_program: system_program::id(),
             sysvar_instructions: sysvar::instructions::ID,
             authorization_rules_program: None,
