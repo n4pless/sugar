@@ -1,17 +1,11 @@
 use anchor_client::{solana_sdk::pubkey::Pubkey, ClientError};
 use anchor_lang::AnchorDeserialize;
 use anyhow::{anyhow, Result};
-pub use mpl_candy_machine_core::ID as CANDY_MACHINE_ID;
 use mpl_candy_machine_core::{CandyMachine, CandyMachineData};
 
+// Use custom Candy Machine program ID from program_ids module
+pub use crate::program_ids::CANDY_MACHINE_ID;
 use crate::{config::data::SugarConfig, pdas::get_metadata_pda, setup::setup_client};
-
-// To test a custom candy machine program, comment the mpl_candy_machine::ID line
-// above and use the following lines to declare the id to use:
-//
-//use solana_program::declare_id;
-//declare_id!("<YOUR CANDY MACHINE ID>");
-//pub use self::ID as CANDY_MACHINE_ID;
 
 #[derive(Debug)]
 pub struct ConfigStatus {

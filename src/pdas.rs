@@ -7,12 +7,13 @@ use anchor_client::{
 use anyhow::{anyhow, Result};
 use borsh::BorshDeserialize;
 use mpl_token_metadata::{
-    pda::{find_master_edition_account, find_metadata_account},
     state::{Key, MasterEditionV2, Metadata, MAX_MASTER_EDITION_LEN},
     utils::try_from_slice_checked,
 };
 
 use crate::candy_machine::CANDY_MACHINE_ID;
+// Use custom PDA functions with our program ID
+use crate::program_ids::{find_master_edition_account, find_metadata_account};
 
 pub type PdaInfo<T> = (Pubkey, T);
 

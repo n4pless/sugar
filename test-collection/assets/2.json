@@ -1,0 +1,25 @@
+{
+  "name": "Test NFT #2",
+  "symbol": "TEST",
+  "description": "This is a test NFT for the custom Sugar CLI",
+  "image": "2.png",
+  "attributes": [
+    {
+      "trait_type": "Background",
+      "value": "Red"
+    },
+    {
+      "trait_type": "Rarity",
+      "value": "Epic"
+    }
+  ],
+  "properties": {
+    "files": [
+      {
+        "uri": "2.png",
+        "type": "image/png"
+      }
+    ],
+    "category": "image"
+  }
+}

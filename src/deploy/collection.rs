@@ -18,6 +18,7 @@ use crate::{
     config::ConfigData,
     deploy::DeployArgs,
     pdas::{find_master_edition_pda, find_metadata_pda},
+    program_ids::TOKEN_METADATA_ID,
     setup::SugarClient,
 };
 
@@ -86,7 +87,7 @@ pub fn create_collection(
     let collection_metadata_pubkey = find_metadata_pda(&collection_mint.pubkey());
 
     let create_metadata_account_ix = create_metadata_accounts_v3(
-        mpl_token_metadata::ID,
+        TOKEN_METADATA_ID,
         collection_metadata_pubkey,
         collection_mint.pubkey(),
         payer,
@@ -107,7 +108,7 @@ pub fn create_collection(
     let collection_edition_pubkey = find_master_edition_pda(&collection_mint.pubkey());
 
     let create_master_edition_ix = create_master_edition_v3(
-        mpl_token_metadata::ID,
+        TOKEN_METADATA_ID,
         collection_edition_pubkey,
         collection_mint.pubkey(),
         payer,

@@ -8,13 +8,12 @@ use mpl_candy_guard::{
     accounts::Route as RouteAccount, guards::FreezeInstruction, instruction::Route,
     instructions::RouteArgs, state::GuardType,
 };
-use mpl_token_metadata::{
-    pda::find_token_record_account,
-    state::{Metadata, ProgrammableConfig, TokenMetadataAccount, TokenRecord},
-};
+use mpl_token_metadata::state::{Metadata, ProgrammableConfig, TokenMetadataAccount, TokenRecord};
 
 use super::*;
 use crate::config::TokenStandard;
+// Use custom program IDs
+use crate::program_ids::{find_token_record_account, CANDY_GUARD_ID, TOKEN_METADATA_ID};
 
 pub struct ThawArgs {
     pub keypair: Option<String>,
@@ -88,7 +87,7 @@ const DEFAULT_TIMEOUT: u64 = 300;
 pub async fn process_thaw(args: ThawArgs) -> Result<()> {
     let sugar_config = sugar_setup(args.keypair.clone(), args.rpc_url.clone())?;
     let client = setup_client(&sugar_config)?;
-    let program = client.program(mpl_candy_guard::ID);
+    let program = client.program(CANDY_GUARD_ID);
     let rpc_url = get_rpc_url(args.rpc_url.clone());
     let rpc_client = RpcClient::new(&rpc_url);
 
@@ -605,7 +604,7 @@ fn thaw_nft(
     priority_fee: &u64,
 ) -> Result<Signature> {
     let client = setup_client(&config)?;
-    let program = client.program(mpl_candy_guard::ID);
+    let program = client.program(CANDY_GUARD_ID);
 
     let mut remaining_accounts = Vec::with_capacity(7);
     let (freeze_pda, _) = find_freeze_pda(candy_guard_id, candy_machine_id, destination);
@@ -694,7 +693,7 @@ fn thaw_nft(
             pubkey: if let Some(rule_set) = nft.rule_set {
                 rule_set
             } else {
-                mpl_token_metadata::ID
+                TOKEN_METADATA_ID
             },
             is_signer: false,
             is_writable: false,
